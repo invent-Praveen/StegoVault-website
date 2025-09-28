@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+<style>
+    .settings-container {
+        max-width: 700px;
+        margin: 0 auto;
+        text-align: left;
+    }
+    .setting-group {
+        background-color: white;
+        padding: 25px;
+        margin-bottom: 25px;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .setting-group h3 {
+        color: #FF0099;
+        margin-top: 0;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        font-size: 1.2em;
+    }
+    .setting-group h3 i {
+        margin-right: 10px;
+        font-size: 1.5em;
+    }
+    .setting-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+    }
+    .setting-item:last-child {
+        border-bottom: none;
+    }
+    .setting-item label {
+        font-weight: bold;
+    }
+    .setting-control input[type="text"], .setting-control input[type="email"] {
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        width: 250px;
+    }
+    .setting-control button {
+        padding: 8px 15px;
+        background-color: #FF0099;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+    .setting-control button:hover {
+        background-color: #E00080;
+    }
+    .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 45px;
+        height: 25px;
+    }
+    .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.4s;
+        border-radius: 25px;
+    }
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 19px;
+        width: 19px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+    }
+    input:checked + .slider {
+        background-color: #FF0099;
+    }
+    input:checked + .slider:before {
+        transform: translateX(20px);
+    }
+    .save-button-container {
+        text-align: center;
+        margin-top: 30px;
+    }
+</style>
+
+<div class="settings-container">
+    <h1>Settings</h1>
+
+    <div class="setting-group">
+        <h3><i class="fas fa-user-circle"></i> Account Settings</h3>
+        <div class="setting-item">
+            <label>Username</label>
+            <div class="setting-control">
+                <input type="text" value="{{ session.username }}" disabled>
+            </div>
+        </div>
+        <div class="setting-item">
+            <label>Email</label>
+            <div class="setting-control">
+                <input type="email" value="{{ session.user_id }}" disabled>
+            </div>
+        </div>
+    </div>
+
+    <div class="setting-group">
+        <h3><i class="fas fa-shield-alt"></i> Security</h3>
+        <div class="setting-item">
+            <label>Change Password</label>
+            <div class="setting-control">
+                <button>Update Password</button>
+            </div>
+        </div>
+        <div class="setting-item">
+            <label>Two-Factor Authentication (2FA)</label>
+            <div class="setting-control">
+                <label class="toggle-switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="setting-group">
+        <h3><i class="fas fa-bell"></i> Notifications</h3>
+        <div class="setting-item">
+            <label>Email Notifications</label>
+            <div class="setting-control">
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="setting-group">
+        <h3><i class="fas fa-paint-brush"></i> Appearance</h3>
+        <div class="setting-item">
+            <label>Themes</label>
+            <div class="setting-control">
+                <select style="padding: 8px; border: 1px solid #ddd; border-radius: 5px;">
+                    <option>Default (Light)</option>
+                    <option>Dark Mode (Coming Soon)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="save-button-container">
+        <button type="submit" class="auth-button">Save Changes</button>
+    </div>
+</div>
+{% endblock %}

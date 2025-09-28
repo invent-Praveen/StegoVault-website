@@ -1,0 +1,8 @@
+flask
+flask-session
+stegano
+Pillow
+numpy
+scipy
+gunicorn
+cryptography

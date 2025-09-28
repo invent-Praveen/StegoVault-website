@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1 style="color: #FF0099;">Welcome to Stegovault</h1>
+    <p style="color: #666;">Secure your messages with advanced steganography technology.<br>
+    Hide secrets in images and audio files with military-grade encryption.</p>
+</div>
+
+<div class="card-grid">
+    <div class="card">
+        <a href="{{ url_for('images') }}" style="text-decoration: none; color: inherit;">
+            <i class="fas fa-image"></i>
+            <h3>Image Stego</h3>
+            <p style="color: #888;">Hide and extract secret message from Image</p>
+        </a>
+    </div>
+    <div class="card">
+        <a href="{{ url_for('audios') }}" style="text-decoration: none; color: inherit;">
+            <i class="fas fa-music"></i>
+            <h3>Audio Stego</h3>
+            <p style="color: #888;">Hide and extract secret message from Audio</p>
+        </a>
+    </div>
+</div>
+{% endblock %}

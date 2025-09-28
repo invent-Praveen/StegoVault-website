@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<style>
+    .about-section {
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: left;
+    }
+    .about-card {
+        background-color: white;
+        padding: 30px;
+        margin-bottom: 25px;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .about-card h2 {
+        color: #FF0099;
+        margin-top: 0;
+        margin-bottom: 15px;
+        font-size: 1.5em;
+    }
+    .about-card p {
+        color: #555;
+        line-height: 1.6;
+    }
+    .feature-points {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 20px;
+    }
+    .feature-item {
+        flex: 1;
+        text-align: center;
+        padding: 15px;
+        border: 1px solid #eee;
+        border-radius: 8px;
+    }
+    .feature-item i {
+        font-size: 2em;
+        color: #FF0099;
+        margin-bottom: 10px;
+    }
+    .feature-item h4 {
+        margin-top: 0;
+        margin-bottom: 5px;
+        color: #333;
+    }
+    .steps-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 20px;
+    }
+    .step-item {
+        display: flex;
+        align-items: center;
+        background-color: #f9f9f9;
+        padding: 15px;
+        border-radius: 8px;
+    }
+    .step-number {
+        background-color: #FF0099;
+        color: white;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        margin-right: 15px;
+        flex-shrink: 0;
+    }
+</style>
+
+<div class="about-section">
+    <h1>About StegoVault</h1>
+
+    <div class="about-card">
+        <h2>What is Steganography?</h2>
+        <p>Steganography is the art of hiding messages in plain sight. Unlike cryptography, which scrambles messages, steganography conceals the very existence of communication by embedding secret data within ordinary files like images and audio.</p>
+    </div>
+
+    <div class="about-card">
+        <h2>Why StegoVault?</h2>
+        <div class="feature-points">
+            <div class="feature-item">
+                <i class="fas fa-users"></i>
+                <h4>User Friendly</h4>
+                <p>Intuitive interface makes steganography accessible to everyone.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-eye-slash"></i>
+                <h4>Invisible Embedding</h4>
+                <p>Files appear completely normal with no visible changes or quality loss.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-bolt"></i>
+                <h4>Lightning Fast</h4>
+                <p>Process files quickly with our optimized algorithms.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-card">
+        <h2>How to Use StegoVault</h2>
+        <div class="steps-container">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div>
+                    <h4>Choose Your Medium</h4>
+                    <p style="margin: 0; font-size: 0.9em;">Select between Image Stego or Audio Stego based on your needs.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div>
+                    <h4>Embed Your Message</h4>
+                    <p style="margin: 0; font-size: 0.9em;">Upload a file, enter your secret message, and set a strong password.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div>
+                    <h4>Share Securely</h4>
+                    <p style="margin: 0; font-size: 0.9em;">Download the embedded file and share it normally - no one will suspect.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">4</div>
+                <div>
+                    <h4>Extract Messages</h4>
+                    <p style="margin: 0; font-size: 0.9em;">Use the Extract feature with the correct password to reveal hidden messages.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-card">
+        <h2>Use Cases</h2>
+        <div class="feature-points" style="flex-wrap: wrap;">
+            <div class="feature-item" style="width: 45%;">
+                <h4>Journalists & Whistleblowers</h4>
+                <p style="font-size: 0.9em;">Protect sensitive source communication from surveillance.</p>
+            </div>
+            <div class="feature-item" style="width: 45%;">
+                <h4>Business Communications</h4>
+                <p style="font-size: 0.9em;">Secure confidential business and trade secrets.</p>
+            </div>
+            <div class="feature-item" style="width: 45%;">
+                <h4>Personal Privacy</h4>
+                <p style="font-size: 0.9em;">Keep personal messages and data away from prying eyes.</p>
+            </div>
+            <div class="feature-item" style="width: 45%;">
+                <h4>Digital Watermarking</h4>
+                <p style="font-size: 0.9em;">Embed copyright information or ownership details in media files.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

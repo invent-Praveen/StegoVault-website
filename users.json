@@ -1,0 +1,10 @@
+{
+    "test@vault.com": {
+        "password": "password123",
+        "username": "TestUser"
+    },
+    "busterbusted2006@gmail.com": {
+        "password": "Pra@2006",
+        "username": "praveen"
+    }
+}

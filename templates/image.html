@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Images{% endblock %}
+
+{% block content %}
+<style>
+    .feature-header { margin-bottom: 40px; }
+    .feature-header h1 { color: #555; }
+    .feature-header p { color: #888; }
+    .feature-grid { display: flex; justify-content: center; gap: 30px; }
+    .feature-card { background-color: white; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); padding: 30px; width: 250px; text-align: center; cursor: pointer; transition: transform 0.2s; }
+    .feature-card:hover { transform: translateY(-5px); }
+    .feature-card i { font-size: 2.5em; color: #FF0099; margin-bottom: 15px; }
+    .feature-card h3 { color: #333; margin-bottom: 10px; }
+    .file-list-card { max-width: 900px; margin: 40px auto; background-color: white; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); padding: 30px; text-align: left; }
+    .file-list-card h3 { color: #FF0099; margin-bottom: 20px; text-align: center; }
+    .file-table { width: 100%; border-collapse: collapse; }
+    .file-table th, .file-table td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; }
+    .file-table th { background-color: #f9f9f9; font-weight: bold; }
+    .file-table a { color: #2196F3; text-decoration: none; }
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4); }
+    .modal-content { background-color: #fefefe; margin: 10% auto; padding: 20px; border-radius: 10px; width: 80%; max-width: 500px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+    .close { color: #aaa; float: right; font-size: 28px; font-weight: bold; }
+    .close:hover, .close:focus { color: #000; text-decoration: none; cursor: pointer; }
+</style>
+
+<div class="feature-header">
+    <h1>Image Steganography</h1>
+    <p>Hide secret messages in image files using embedding technology</p>
+</div>
+
+<div class="feature-grid">
+    <div class="feature-card" onclick="document.getElementById('embedModal').style.display='block'">
+        <i class="fas fa-upload"></i>
+        <h3>Hide a secret message inside an Image</h3>
+    </div>
+    <div class="feature-card" onclick="document.getElementById('extractModal').style.display='block'">
+        <i class="fas fa-download"></i>
+        <h3>Reveal hidden message from embedded images</h3>
+    </div>
+    <div class="feature-card" onclick="document.getElementById('filesModal').style.display='block'">
+        <i class="fas fa-layer-group"></i>
+        <h3>Embedded Images</h3>
+    </div>
+</div>
+
+<div id="embedModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="document.getElementById('embedModal').style.display='none'">&times;</span>
+        <h2>Embed Message in Image</h2>
+        <form action="{{ url_for('handle_image_stego') }}" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="action" value="embed">
+            <div class="form-group">
+                <label for="cover_file">Cover Image (PNG/BMP)</label>
+                <input type="file" name="cover_file" required>
+            </div>
+            <div class="form-group">
+                <label for="secret_text">Secret Message</label>
+                <textarea name="secret_text" rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="output_filename">Output Filename (e.g., my_secret.png)</label>
+                <input type="text" name="output_filename" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Security Password (For encryption)</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="auth-button">Embed Message</button>
+        </form>
+    </div>
+</div>
+
+<div id="extractModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="document.getElementById('extractModal').style.display='none'">&times;</span>
+        <h2>Extract Message from Image</h2>
+        <form action="{{ url_for('handle_image_stego') }}" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="action" value="extract">
+            <div class="form-group">
+                <label for="embedded_file">Embedded Image (PNG/BMP)</label>
+                <input type="file" name="embedded_file" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Security Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="auth-button">Extract Message</button>
+        </form>
+    </div>
+</div>
+
+<div id="filesModal" class="modal">
+    <div class="modal-content file-list-card" style="margin-top: 5%;">
+        <span class="close" onclick="document.getElementById('filesModal').style.display='none'">&times;</span>
+        <h3>Your Embedded Images</h3>
+        {% if image_files %}
+        <table class="file-table">
+            <thead>
+                <tr>
+                    <th>File Name</th>
+                    <th>Size</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for file in image_files %}
+                <tr>
+                    <td>{{ file.name }}</td>
+                    <td>{{ file.size }}</td>
+                    <td><a href="{{ url_for('download_file', filename=file.name) }}">Download</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="text-align: center; color: #999;">No embedded images found in your vault.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}Audios{% endblock %}
+
+{% block content %}
+<style>
+    /* Reusing base styles from images.html for layout and modals */
+    .feature-header { margin-bottom: 40px; }
+    .feature-header h1 { color: #555; }
+    .feature-header p { color: #888; }
+    .feature-grid { display: flex; justify-content: center; gap: 30px; }
+    .feature-card { background-color: white; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); padding: 30px; width: 250px; text-align: center; cursor: pointer; transition: transform 0.2s; }
+    .feature-card:hover { transform: translateY(-5px); }
+    .feature-card i { font-size: 2.5em; color: #FF0099; margin-bottom: 15px; }
+    .feature-card h3 { color: #333; margin-bottom: 10px; }
+    .file-list-card { max-width: 900px; margin: 40px auto; background-color: white; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); padding: 30px; text-align: left; }
+    .file-list-card h3 { color: #FF0099; margin-bottom: 20px; text-align: center; }
+    .file-table { width: 100%; border-collapse: collapse; }
+    .file-table th, .file-table td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; }
+    .file-table th { background-color: #f9f9f9; font-weight: bold; }
+    .file-table a { color: #2196F3; text-decoration: none; }
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4); }
+    .modal-content { background-color: #fefefe; margin: 10% auto; padding: 20px; border-radius: 10px; width: 80%; max-width: 500px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+    .close { color: #aaa; float: right; font-size: 28px; font-weight: bold; }
+    .close:hover, .close:focus { color: #000; text-decoration: none; cursor: pointer; }
+
+    /* New styles for result bars (Copied from images.html) */
+    .result-bar {
+        max-width: 700px;
+        margin: 20px auto;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+        font-size: 1.1em;
+    }
+    .result-bar.success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+    .result-bar.download {
+        background-color: #cce5ff;
+        color: #004085;
+        border: 1px solid #b8daff;
+    }
+    .result-bar h4 {
+        margin-top: 0;
+        color: #004085;
+    }
+    .result-bar pre {
+        background-color: #e9ecef;
+        padding: 10px;
+        border-radius: 4px;
+        white-space: pre-wrap;
+        word-break: break-all;
+        text-align: left;
+    }
+    .download-button {
+        background-color: #FF0099;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        border-radius: 5px;
+        display: inline-block;
+        margin-top: 10px;
+        transition: background-color 0.3s;
+    }
+    .download-button:hover {
+        background-color: #cc007a;
+    }
+</style>
+
+<div class="feature-header">
+    <h1>Audio Steganography</h1>
+    <p>Hide secret messages in Audio files using embedding technology</p>
+</div>
+
+{% if extracted_message %}
+    <div class="result-bar success">
+        <h4>✅ Message Successfully Extracted!</h4>
+        <p>The hidden message is:</p>
+        <pre>{{ extracted_message }}</pre>
+    </div>
+{% endif %}
+
+{% if download_file %}
+    {% set parts = download_file.split('_', 1) %}
+    {% set user_filename = parts[1] if parts | length > 1 else download_file %}
+    
+    <div class="result-bar download">
+        <h4>🎉 Embedding Complete!</h4>
+        <p>Your file **{{ user_filename }}** is ready. Click below to download it.</p>
+        
+        <a href="{{ url_for('download_file', filename=download_file) }}" class="download-button">
+            <i class="fas fa-download"></i> Download {{ user_filename }}
+        </a>
+        <p style="margin-top: 10px; font-size: 0.9em; color: #004085;">
+            (It has also been saved to your "Embedded Audios" list.)
+        </p>
+    </div>
+{% endif %}
+
+
+<div class="feature-grid">
+    <div class="feature-card" onclick="document.getElementById('embedModal').style.display='block'">
+        <i class="fas fa-upload"></i>
+        <h3>Hide a secret message inside an Audio</h3>
+    </div>
+    <div class="feature-card" onclick="document.getElementById('extractModal').style.display='block'">
+        <i class="fas fa-download"></i>
+        <h3>Reveal hidden message from embedded audios</h3>
+    </div>
+    <div class="feature-card" onclick="document.getElementById('filesModal').style.display='block'">
+        <i class="fas fa-layer-group"></i>
+        <h3>Embedded Audios</h3>
+    </div>
+</div>
+
+<div id="embedModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="document.getElementById('embedModal').style.display='none'">&times;</span>
+        <h2>Embed Message in Audio</h2>
+        <form action="{{ url_for('handle_audio_stego') }}" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="action" value="embed">
+            <div class="form-group">
+                <label for="cover_file">Cover Audio (WAV)</label>
+                <input type="file" name="cover_file" required>
+            </div>
+            <div class="form-group">
+                <label for="secret_text">Secret Message</label>
+                <textarea name="secret_text" rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="output_filename">Output Filename (e.g., my_secret.wav)</label>
+                <input type="text" name="output_filename" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Security Password (For encryption)</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="auth-button">Embed Message</button>
+        </form>
+    </div>
+</div>
+
+<div id="extractModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="document.getElementById('extractModal').style.display='none'">&times;</span>
+        <h2>Extract Message from Audio</h2>
+        <form action="{{ url_for('handle_audio_stego') }}" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="action" value="extract">
+            <div class="form-group">
+                <label for="embedded_file">Embedded Audio (WAV)</label>
+                <input type="file" name="embedded_file" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Security Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="auth-button">Extract Message</button>
+        </form>
+    </div>
+</div>
+
+<div id="filesModal" class="modal">
+    <div class="modal-content file-list-card" style="margin-top: 5%;">
+        <span class="close" onclick="document.getElementById('filesModal').style.display='none'">&times;</span>
+        <h3>Your Embedded Audios</h3>
+        {% if audio_files %}
+        <table class="file-table">
+            <thead>
+                <tr>
+                    <th>File Name</th>
+                    <th>Size</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for file in audio_files %}
+                <tr>
+                    {% set display_name = file.name.split('_', 1)[1] if file.name.split('_', 1) | length > 1 else file.name %}
+                    <td>{{ display_name }}</td>
+                    <td>{{ file.size }}</td>
+                    <td><a href="{{ url_for('download_file', filename=file.name) }}" class="download-button" style="padding: 5px 10px; margin: 0; font-size: 0.9em;">Download</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="text-align: center; color: #999;">No embedded audios found in your vault.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
